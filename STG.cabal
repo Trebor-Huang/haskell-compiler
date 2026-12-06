@@ -1,0 +1,140 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           STG
+version:        0.1.0.0
+build-type:     Simple
+data-files:
+    RTS/RTS.c
+    RTS/RTS.h
+
+library
+  exposed-modules:
+      Utils
+      Core.Eval
+      STG
+      STG.Eval
+      STG.Machine
+      STG.Compile
+      C.Compile
+      C.Emit
+  other-modules:
+      Paths_STG
+  hs-source-dirs:
+      src
+  default-extensions:
+      DeriveFunctor
+      DeriveGeneric
+      BlockArguments
+      FunctionalDependencies
+      FlexibleInstances
+      LambdaCase
+      GeneralizedNewtypeDeriving
+      TupleSections
+      KindSignatures
+      ViewPatterns
+      RankNTypes
+      ExistentialQuantification
+      OrPatterns
+      TypeOperators
+      DataKinds
+      PatternSynonyms
+      TypeApplications
+      ScopedTypeVariables
+      GADTs
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      base >=4.7 && <5
+    , bytestring
+    , containers >=0.7 && <1
+    , directory
+    , ghc ==9.12.2
+    , ghc-paths
+    , mtl >=2.3 && <3
+    , process
+    , text >=2.1 && <3
+  default-language: Haskell2010
+
+executable STG-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_STG
+  hs-source-dirs:
+      app
+  default-extensions:
+      DeriveFunctor
+      DeriveGeneric
+      BlockArguments
+      FunctionalDependencies
+      FlexibleInstances
+      LambdaCase
+      GeneralizedNewtypeDeriving
+      TupleSections
+      KindSignatures
+      ViewPatterns
+      RankNTypes
+      ExistentialQuantification
+      OrPatterns
+      TypeOperators
+      DataKinds
+      PatternSynonyms
+      TypeApplications
+      ScopedTypeVariables
+      GADTs
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      STG
+    , base >=4.7 && <5
+    , bytestring
+    , containers >=0.7 && <1
+    , directory
+    , ghc ==9.12.2
+    , ghc-paths
+    , mtl >=2.3 && <3
+    , process
+    , text >=2.1 && <3
+  default-language: Haskell2010
+
+test-suite STG-test
+  type: exitcode-stdio-1.0
+  main-is: Spec.hs
+  other-modules:
+      Paths_STG
+  hs-source-dirs:
+      test
+  default-extensions:
+      DeriveFunctor
+      DeriveGeneric
+      BlockArguments
+      FunctionalDependencies
+      FlexibleInstances
+      LambdaCase
+      GeneralizedNewtypeDeriving
+      TupleSections
+      KindSignatures
+      ViewPatterns
+      RankNTypes
+      ExistentialQuantification
+      OrPatterns
+      TypeOperators
+      DataKinds
+      PatternSynonyms
+      TypeApplications
+      ScopedTypeVariables
+      GADTs
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      STG
+    , base >=4.7 && <5
+    , bytestring
+    , containers >=0.7 && <1
+    , directory
+    , ghc ==9.12.2
+    , ghc-paths
+    , mtl >=2.3 && <3
+    , process
+    , text >=2.1 && <3
+  default-language: Haskell2010
