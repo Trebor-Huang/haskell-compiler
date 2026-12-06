@@ -7,6 +7,8 @@ Run `stack run -- ⟨file⟩` to compile a file, dump the result to `tmp.c`, and
 gcc -include RTS/RTS.h RTS/RTS.c tmp.c
 ```
 
+(This requires GHC 9.12.2 exactly to compile, but you can probably edit stack.yaml to not use system GHC.)
+
 Since we have already implemented many passes in the homework and I don't seem to have enough time to duplicate the work, I'm doing this compromise: We compile to C and hand-off to gcc, but
 - The code has bounded statement complexity, so the RCO pass is essentially done.
 - All control flow is explicit using gcc's computed goto feature (except for calls into the runtime system) to jump between blocks.
